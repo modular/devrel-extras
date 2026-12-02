@@ -10,14 +10,6 @@ comptime num_colors = len(color_cycle.codepoints())
 comptime red = color_cycle.find("r").or_else(-1)
 
 
-def robot_move_distance(from_color: Int, to_color: Int) -> Int:
-    """How far the robot moves from one color to the next waypoint of another.
-
-    Moving to the same color takes a full lap.
-    """
-    return (to_color - from_color - 1) % num_colors + 1
-
-
 def longest_distance(program: StringSpan) -> Int:
     # Map each instruction into its byte index (o=0 ... r=5).
     var color_indices = List(
