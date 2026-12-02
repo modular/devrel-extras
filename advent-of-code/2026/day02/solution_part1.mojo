@@ -4,10 +4,7 @@ from std.reflection import source_location
 from std.itertools import cycle
 
 
-def main() raises:
-    var here = Path(dirname(source_location().file_name()))
-    var instructions = open(here / "input.txt", mode="r").read()
-
+def total_distance(instructions: StringSpan) raises -> Int:
     var waypoints = cycle("oygbvr".codepoint_slices())
 
     var distance = 0
@@ -16,4 +13,11 @@ def main() raises:
             distance += 1
             if instruction == next(waypoints):
                 break
-    print(distance)
+
+    return distance
+
+
+def main() raises:
+    var here = Path(dirname(source_location().file_name()))
+    var instructions = open(here / "input.txt", mode="r").read()
+    print(t"total distance: {total_distance(instructions)}")
