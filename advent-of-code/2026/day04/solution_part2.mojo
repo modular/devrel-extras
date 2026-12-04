@@ -1,0 +1,48 @@
+from std.os.path import dirname
+from std.pathlib import Path
+from std.reflection import source_location
+
+comptime unknown = Byte(ord("?"))
+
+
+def can_print(barcode: StringSpan, instruction_count: Int) -> Bool:
+    var printed = List[Byte](length=instruction_count, fill=unknown)
+
+    for i, color in filter(
+        enumerate(barcode.bytes()),
+        lambda (entry: Tuple[Int, Byte]) -> Bool: entry[1] != unknown,
+    ):
+        # Since the printer repeats its instructions, position i is printed by
+        # instruction i % instruction_count.
+        ref instruction = printed[i % instruction_count]
+
+        # The instruction is not yet set, so we can set it to the current color.
+        if instruction == unknown:
+            instruction = color
+        # The instruction already has a color, so this position's color must
+        # match it otherwise this instruction count can't print the barcode.
+        elif instruction != color:
+            return False
+
+    return True
+
+
+def fewest_instructions(barcode: StringSpan) -> Int:
+    var length = len(barcode.bytes())
+    var printable_counts = filter(
+        range(1, length),
+        lambda (instruction_count: Int) -> Bool: can_print(
+            barcode, instruction_count
+        ),
+    )
+    # If no smaller count works, one instruction per position works.
+    return printable_counts^.nth(0).or_else(length)
+
+
+def main() raises:
+    var here = Path(dirname(source_location().file_name()))
+    var document = open(here / "input.txt", mode="r").read()
+
+    # The newlines were never part of the barcode.
+    var barcode = String("").join(document.splitlines())
+    print(t"fewest instructions: {fewest_instructions(barcode)}")
