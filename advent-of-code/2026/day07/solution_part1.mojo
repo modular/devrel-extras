@@ -23,9 +23,7 @@ def parse_line(line: String) raises -> Tuple[String, Instruction]:
             var [x, y] = coord.split(",")
             return (String(name), .is_from([Int(x), Int(y)], String(other)))
         case _:
-            pass
-
-    raise Error(t"unknown instruction: {line}")
+            raise Error(t"unknown instruction: {line}")
 
 
 def coordinate_of(
