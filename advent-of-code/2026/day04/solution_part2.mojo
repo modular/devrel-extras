@@ -10,7 +10,7 @@ def can_print(barcode: StringSpan, instruction_count: Int) -> Bool:
 
     for i, color in filter(
         enumerate(barcode.bytes()),
-        lambda (entry: Tuple[Int, Byte]) -> Bool: entry[1] != unknown,
+        lambda entry: entry[1] != unknown,
     ):
         # Since the printer repeats its instructions, position i is printed by
         # instruction i % instruction_count.
@@ -31,9 +31,7 @@ def fewest_instructions(barcode: StringSpan) -> Int:
     var length = len(barcode.bytes())
     var printable_counts = filter(
         range(1, length),
-        lambda (instruction_count: Int) -> Bool: can_print(
-            barcode, instruction_count
-        ),
+        lambda instruction_count: can_print(barcode, instruction_count),
     )
     # If no smaller count works, one instruction per position works.
     return printable_counts^.nth(0).or_else(length)

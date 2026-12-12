@@ -4,7 +4,7 @@ from std.pathlib import Path
 from std.reflection import source_location
 
 
-__union Button[origin: ImmOrigin](ImplicitlyCopyable):
+union Button[origin: ImmOrigin](ImplicitlyCopyable):
     case append(StringSpan[Self.origin])
     case multiply(Int)
     case divide(Int)
@@ -74,7 +74,5 @@ def main() raises:
         Button.parse(token.removeprefix("[").removesuffix("]"))
         for token in document.split()
     ]
-    var total = iter(reachable(buttons, presses=3)).fold(
-        0, lambda (total: Int, display: Int) -> Int: total + display
-    )
+    var total = iter(reachable(buttons, presses=3)).fold(0, Int.__add__)
     print(t"sum of reachable numbers: {total}")

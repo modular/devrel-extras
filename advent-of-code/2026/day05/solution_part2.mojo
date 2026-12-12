@@ -4,7 +4,7 @@ from std.pathlib import Path
 from std.reflection import source_location
 
 
-__union Button[origin: ImmOrigin](ImplicitlyCopyable):
+union Button[origin: ImmOrigin](ImplicitlyCopyable):
     case append(StringSpan[Self.origin])
     case multiply(Int)
     case divide(Int)
@@ -70,10 +70,7 @@ def reachable(buttons: ImmSpan[Button[_], _]) raises -> Set[Int]:
         # nothing, which leaves a display we already have, so drop it.
         # '9999' is the "largest" display we can support.
         new_displays = {
-            shown
-            for shown in filter(
-                pressed, lambda (shown: Int) -> Bool: shown <= 9999
-            )
+            shown for shown in filter(pressed, lambda shown: shown <= 9999)
         } - displays
         displays |= new_displays
     return displays^
@@ -87,7 +84,5 @@ def main() raises:
         Button.parse(token.removeprefix("[").removesuffix("]"))
         for token in document.split()
     ]
-    var total = iter(reachable(buttons)).fold(
-        0, lambda (total: Int, display: Int) -> Int: total + display
-    )
+    var total = iter(reachable(buttons)).fold(0, Int.__add__)
     print(t"sum of reachable numbers: {total}")

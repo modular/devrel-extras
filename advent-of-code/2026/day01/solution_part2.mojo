@@ -15,13 +15,12 @@ def day_one_solution(
         var id = Int(line)
         occurrences.setdefault(id, 0) += 1
 
-    # Collect the IDs, then sort them based on the comparator.
+    # Collect the IDs, then sort them by how often they appear.
     var ids = List[Int](occurrences.keys())
-
-    def sort_ids_by_occurences(a: Int, b: Int) {ref} -> Bool:
-        return comparator(occurrences.get(a, 0), occurrences.get(b, 0))
-
-    sort(ids, sort_ids_by_occurences)
+    sort(
+        ids,
+        lambda a, b: comparator(occurrences.get(a, 0), occurrences.get(b, 0)),
+    )
 
     return ids[0] * ids[1] * ids[2]
 

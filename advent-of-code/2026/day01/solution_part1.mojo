@@ -13,13 +13,9 @@ def main() raises:
         var id = Int(line)
         occurrences.setdefault(id, 0) += 1
 
-    # Collect the IDs, then sort them based on the comparator.
+    # Collect the IDs, then sort them from most to least common.
     var ids = List[Int](occurrences.keys())
-
-    def is_most_common(a: Int, b: Int) {ref} -> Bool:
-        return occurrences.get(a, 0) > occurrences.get(b, 0)
-
-    sort(ids, is_most_common)
+    sort(ids, lambda a, b: occurrences.get(a, 0) > occurrences.get(b, 0))
 
     var answer = ids[0] * ids[1] * ids[2]
     print(t"Part1: {answer}")

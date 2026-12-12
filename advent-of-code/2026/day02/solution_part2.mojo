@@ -15,9 +15,7 @@ def longest_distance(program: StringSpan) -> Int:
     var color_indices = List(
         map(
             program.codepoint_slices(),
-            lambda (color: type_of(program)) -> Int: color_cycle.find(
-                color
-            ).or_else(-1),
+            lambda (color) -> Int: color_cycle.find(color).or_else(-1),
         )
     )
 
