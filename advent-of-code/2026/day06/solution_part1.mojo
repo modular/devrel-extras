@@ -15,8 +15,8 @@ def read_wiring(manual: StringSpan) raises -> Dict[Int, List[Int]]:
     for line in manual.splitlines():
         var id, connections = parse_line(line)
         for neighbor in connections:
-            neighbors.get_or_insert(id, []).append(neighbor)
-            neighbors.get_or_insert(neighbor, []).append(id)
+            neighbors.setdefault(id, []).append(neighbor)
+            neighbors.setdefault(neighbor, []).append(id)
     return neighbors^
 
 

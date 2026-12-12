@@ -14,7 +14,7 @@ def number_of_squares(forest: StringSpan) raises -> Int:
 
         for x, _ in filter(
             enumerate(row.codepoint_slices()),
-            lambda (tile: Tuple[Int, type_of(row)]) -> Bool: tile[1] == "#",
+            lambda tile: tile[1] == "#",
         ):
             # Assume this tree is the last corner of the square.
             # We pair it with each earlier tree as a potential neighbouring

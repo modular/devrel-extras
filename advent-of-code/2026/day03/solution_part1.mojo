@@ -16,7 +16,7 @@ def number_of_squares(forest: StringSpan) raises -> Int:
 
         for x, _ in filter(
             enumerate(row.codepoint_slices()),
-            lambda (tile: Tuple[Int, type_of(row)]) -> Bool: tile[1] == "#",
+            lambda tile: tile[1] == "#",
         ):
             # Assume this tree is the bottom right. Each tree to its left in
             # this row is a bottom left, which fixes the side length.

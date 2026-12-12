@@ -6,7 +6,7 @@ from std.reflection import source_location
 comptime Coordinate = SIMD[.int, 2]
 
 
-__union Instruction(Copyable, Writable):
+union Instruction(Copyable, Writable):
     case is_at(Coordinate)
     case is_from(Coordinate, String)
     case is_between(String, String)
